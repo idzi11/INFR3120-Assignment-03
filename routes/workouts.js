@@ -1,9 +1,6 @@
 let express = require('express');
 let router = express.Router();
-let mongoose = require('mongoose');
 
-// Source: INFR3120 CRUD Part-1, routes/book.js
-// connect my router with my model
 let Workout = require('../models/workout');
 
 /* Read Operation */
@@ -16,15 +13,12 @@ router.get('/',async(req,res,next) => {
         })
     }
     catch(err){
-        console.log(err);
-        res.render('workouts/list',{
-            error:'Error on Server'
-        })
-    }
+    console.log(err);
+    next(err);
+}
 })
 /* Create Operation */
 
-/* Create Operation */
 router.get('/add',(req,res,next) => {
     res.render('workouts/add',{
         title:'Add Workout'

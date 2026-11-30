@@ -1,8 +1,167 @@
+/* General page styling */
+
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #F7F3EE;
+    color: #38251E;
+    font-family: Verdana, Geneva, Arial, sans-serif;
+    line-height: 1.6;
 }
 
-a {
-  color: #00B7FF;
+/* Nav and footer styling */
+
+.navbar.bg-dark {
+    background-color: #38251E !important;
+    padding: 15px 30px;
+}
+
+.navbar .navbar-brand {
+    color: #B8D4E8;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.navbar .nav-link {
+    color: #F7F3EE;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #B8D4E8;
+}
+
+.navbar-nav {
+    flex-direction: row;
+}
+
+.nav-item {
+    margin-left: 20px;
+}
+
+/* Main content styling */
+
+main.container {
+    margin: 35px auto;
+    padding: 25px;
+    min-height: 75vh;
+}
+
+h1, h2, h3 {
+    color: #38251E;
+}
+
+p {
+    color: #684B3E;
+}
+
+/* Homepage styling */
+
+.hero {
+    background-color: #DFEDF5;
+    padding: 60px 30px;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.subtitle {
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.features {
+    margin-top: 30px;
+}
+
+.feature-card {
+    background-color: white;
+    border: 1px solid #B8D4E8;
+    border-radius: 12px;
+    padding: 30px 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.feature-card i {
+    font-size: 30px;
+    color: #684B3E;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    font-size: 20px;
+}
+
+/* Buttons */
+
+.btn-primary {
+    background-color: #38251E;
+    border-color: #38251E;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #684B3E;
+    border-color: #684B3E;
+}
+
+.btn-secondary {
+    background-color: #B8D4E8;
+    border-color: #B8D4E8;
+    color: #38251E;
+}
+
+.btn-secondary:hover {
+    background-color: #DFEDF5;
+    border-color: #B8D4E8;
+    color: #38251E;
+}
+
+/* Form styling */
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-control {
+    background-color: white;
+    border: 1px solid #B8D4E8;
+}
+
+.form-control:focus {
+    border-color: #684B3E;
+}
+
+label {
+    margin-bottom: 5px;
+}
+
+/* Workout table styling */
+
+table {
+    background-color: white;
+    margin-top: 20px;
+}
+
+.table th {
+    background-color: #B8D4E8;
+    color: #38251E;
+}
+
+td form {
+    display: inline-block;
+}
+
+/* Footer styling */
+
+footer {
+    background-color: #38251E;
+    color: #F7F3EE;
+    padding: 20px;
+    text-align: center;
 }

@@ -1,11 +1,47 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-  </body>
-</html>
+<%- include('partials/header.ejs') %>
+<%- include('partials/main_nav.ejs') %>
+
+<main class="container">
+
+    <!-- Homepage splash section -->
+    <section class="hero">
+        <p class="subtitle">YOUR WORKOUT TRACKER</p>
+        <h1>Train. Track. Progress.</h1>
+        <p>Keep track of your workouts, stay consistent and work towards your fitness goals.</p>
+
+        <a href="/workouts" class="btn btn-primary">View Workouts</a>
+        <a href="/workouts/add" class="btn btn-secondary">Add Workout</a>
+    </section>
+
+    <!-- Website features -->
+    <section class="features row">
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <i class="fas fa-dumbbell"></i>
+                <h3>Track Workouts</h3>
+                <p>Record your exercises, sets, reps and weights.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <i class="fas fa-clipboard-list"></i>
+                <h3>Stay Organized</h3>
+                <p>Manage all your workout entries in one place.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Track Progress</h3>
+                <p>Review your previous workouts and monitor your improvement.</p>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<%- include('partials/footer.ejs') %>
