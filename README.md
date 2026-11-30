@@ -43,4 +43,4 @@ FitLog uses Bootstrap and a custom CSS stylesheet with an espresso, light blue a
 
 ## Live Website
 
-Render link to be added after deployment.
+https://infr3120-assignment-03.onrender.com
