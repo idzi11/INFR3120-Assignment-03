@@ -6,6 +6,7 @@
     <div class="row">
         <div class="offset-md-1 col-md-10">
             <h1><%= title %></h1>
+            <a href="/workouts/add" class="btn btn-primary">Add Workout</a>
             <br>
             <table class="table table-bordered table-striped table-hover">
                 <!--Header Row-->
@@ -23,7 +24,7 @@
                     <tr>
                         <td class="text-center"><%= Workoutlist[count].exerciseName %></td>
                         <td class="text-center"><%= Workoutlist[count].muscleGroup %></td>
-                        <td class="text-center"><%= Workoutlist[count].workoutDate %></td>
+                        <td><%= Workoutlist[count].workoutDate.toISOString().split('T')[0] %></td>
                         <td class="text-center"><%= Workoutlist[count].sets %></td>
                         <td class="text-center"><%= Workoutlist[count].reps %></td>
                         <td class="text-center"><%= Workoutlist[count].weight %></td>

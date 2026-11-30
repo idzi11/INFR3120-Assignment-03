@@ -1,0 +1,51 @@
+<%- include('../partials/header.ejs') %>
+<%- include('../partials/main_nav.ejs') %>
+
+<main class="container">
+    <h1>Add Workout</h1>
+    <p>Enter your workout details</p>
+
+    <form action="/workouts/add" method="POST">
+
+        <div class="form-group">
+            <label for="exerciseName">Exercise Name</label>
+            <input type="text" class="form-control" id="exerciseName" name="exerciseName" required>
+        </div>
+
+        <div class="form-group">
+            <label for="muscleGroup">Muscle Group</label>
+            <input type="text" class="form-control" id="muscleGroup" name="muscleGroup" required>
+        </div>
+
+        <div class="form-group">
+            <label for="workoutDate">Date</label>
+            <input type="date" class="form-control" id="workoutDate" name="workoutDate" required>
+        </div>
+
+        <div class="form-group">
+            <label for="sets">Sets</label>
+            <input type="number" class="form-control" id="sets" name="sets" min="1" required>
+        </div>
+
+        <div class="form-group">
+            <label for="reps">Reps</label>
+            <input type="number" class="form-control" id="reps" name="reps" min="1" required>
+        </div>
+
+        <div class="form-group">
+            <label for="weight">Weight (lbs)</label>
+            <input type="number" class="form-control" id="weight" name="weight" min="0" step="any" required>
+        </div>
+
+        <div class="form-group">
+            <label for="notes">Notes</label>
+            <textarea class="form-control" id="notes" name="notes"></textarea>
+        </div>
+
+        <br>
+        <button type="submit" class="btn btn-primary">Add Workout</button>
+        <a href="/workouts" class="btn btn-secondary">Cancel</a>
+    </form>
+</main>
+
+<%- include('../partials/footer.ejs') %>
