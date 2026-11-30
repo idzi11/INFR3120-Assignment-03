@@ -1,0 +1,37 @@
+<!-- Adapted from CRUD Part-1, views/Books/list.ejs -->
+<%- include('../partials/header.ejs') %>
+<%- include('../partials/main_nav.ejs') %>
+    <!--Main content-->
+<main class="container">
+    <div class="row">
+        <div class="offset-md-1 col-md-10">
+            <h1><%= title %></h1>
+            <br>
+            <table class="table table-bordered table-striped table-hover">
+                <!--Header Row-->
+                <tr>
+                    <th class="text-center">Exercise</th>
+                    <th class="text-center">Muscle Group</th>
+                    <th class="text-center">Date</th>
+                    <th class="text-center">Sets</th>
+                    <th class="text-center">Reps</th>
+                    <th class="text-center">Weight (lbs)</th>
+                    <th>Notes</th>
+                </tr>
+                <!--Columns-->
+                <% for(let count=0;count<Workoutlist.length;count++) { %>
+                    <tr>
+                        <td class="text-center"><%= Workoutlist[count].exerciseName %></td>
+                        <td class="text-center"><%= Workoutlist[count].muscleGroup %></td>
+                        <td class="text-center"><%= Workoutlist[count].workoutDate %></td>
+                        <td class="text-center"><%= Workoutlist[count].sets %></td>
+                        <td class="text-center"><%= Workoutlist[count].reps %></td>
+                        <td class="text-center"><%= Workoutlist[count].weight %></td>
+                        <td><%= Workoutlist[count].notes %></td>
+                    </tr>
+                <%} %>
+            </table>
+        </div>
+    </div>
+</main>
+<%- include('../partials/footer.ejs') %>
