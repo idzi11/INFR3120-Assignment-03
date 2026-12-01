@@ -1,0 +1,27 @@
+<%- include('partials/header.ejs') %>
+<%- include('partials/main_nav.ejs') %>
+
+<main class="container">
+
+    <div class="hero">
+        <h1>Welcome to FitLog</h1>
+        <p>Sign in to add, edit and delete workouts.</p>
+
+        <a href="/auth/google" class="btn btn-primary">
+            <i class="fa-brands fa-google"></i>
+            Sign in with Google
+        </a>
+
+        <a href="/auth/github" class="btn btn-primary">
+            <i class="fa-brands fa-github"></i>
+            Sign in with GitHub
+        </a>
+
+        <br><br>
+
+        <a href="/workouts">Continue as guest</a>
+    </div>
+
+</main>
+
+<%- include('partials/footer.ejs') %>

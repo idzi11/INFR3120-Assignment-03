@@ -17,7 +17,15 @@ var usersRouter = require('./routes/users');
 
 var app = express();
 
+var session = require('express-session');
+var MongoStore = require('connect-mongo');
+var passport = require('passport');
+
+require('./config/passport');
+
 var workoutsRouter = require('./routes/workouts');
+var authRouter = require('./routes/auth');
+
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
@@ -26,12 +34,47 @@ app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
+
+// Trust Render's proxy in production
+if(process.env.NODE_ENV === 'production'){
+    app.set('trust proxy', 1);
+}
+
+// Configure authentication sessions using MongoDB
+// Reference: https://www.npmjs.com/package/connect-mongo
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    store: MongoStore.create({
+        mongoUrl: process.env.MONGODB_URI
+    }),
+    cookie: {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax'
+    }
+}));
+
+// Initialize Passport
+app.use(passport.initialize());
+app.use(passport.session());
+
+// Make authenticated user information available to all views
+app.use(function(req, res, next){
+    res.locals.user = req.user || null;
+    next();
+});
+
+// Static files
 app.use(express.static(path.join(__dirname, 'public')));
-app.use(express.static(path.join(__dirname,'node_modules')));
+app.use('/bootstrap', express.static(path.join(__dirname, 'node_modules/bootstrap')));
+app.use('/@fortawesome/fontawesome-free', express.static(path.join(__dirname, 'node_modules/@fortawesome/fontawesome-free')));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/workouts', workoutsRouter);
+app.use('/auth', authRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {

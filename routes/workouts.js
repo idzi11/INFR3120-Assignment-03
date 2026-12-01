@@ -3,6 +3,14 @@ let router = express.Router();
 
 let Workout = require('../models/workout');
 
+// Check whether the user is authenticated
+function requireAuth(req, res, next){
+    if(req.isAuthenticated()){
+        return next();
+    }
+    res.redirect('/auth/login');
+}
+
 /* Read Operation */
 router.get('/',async(req,res,next) => {
     try{
@@ -13,19 +21,20 @@ router.get('/',async(req,res,next) => {
         })
     }
     catch(err){
-    console.log(err);
-    next(err);
-}
+        console.log(err);
+        next(err);
+    }
 })
+
 /* Create Operation */
 
-router.get('/add',(req,res,next) => {
+router.get('/add', requireAuth, (req,res,next) => {
     res.render('workouts/add',{
         title:'Add Workout'
     })
 })
 
-router.post('/add',async(req,res,next) => {
+router.post('/add', requireAuth, async(req,res,next) => {
     try{
         let workout = {
             exerciseName: req.body.exerciseName,
@@ -48,7 +57,7 @@ router.post('/add',async(req,res,next) => {
 
 /* Update Operation */
 
-router.get('/edit/:id',async(req,res,next) => {
+router.get('/edit/:id', requireAuth, async(req,res,next) => {
     try{
         let id = req.params.id;
         let workout = await Workout.findById(id);
@@ -64,7 +73,7 @@ router.get('/edit/:id',async(req,res,next) => {
     }
 })
 
-router.post('/edit/:id',async(req,res,next) => {
+router.post('/edit/:id', requireAuth, async(req,res,next) => {
     try{
         let id = req.params.id;
 
@@ -89,7 +98,7 @@ router.post('/edit/:id',async(req,res,next) => {
 
 /* Delete Operation */
 
-router.post('/delete/:id',async(req,res,next) => {
+router.post('/delete/:id', requireAuth, async(req,res,next) => {
     try{
         let id = req.params.id;
         await Workout.findByIdAndDelete(id);

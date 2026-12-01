@@ -10,7 +10,10 @@
         <p>Keep track of your workouts, stay consistent and work towards your fitness goals.</p>
 
         <a href="/workouts" class="btn btn-primary">View Workouts</a>
-        <a href="/workouts/add" class="btn btn-secondary">Add Workout</a>
+
+        <% if(user) { %>
+            <a href="/workouts/add" class="btn btn-secondary">Add Workout</a>
+        <% } %>
     </section>
 
     <!-- Website features -->
